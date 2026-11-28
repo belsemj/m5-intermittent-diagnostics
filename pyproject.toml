@@ -14,3 +14,4 @@ select = ["E", "F", "I", "UP", "B"]   # erreurs, pyflakes, imports, pyupgrade, b
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["."]
