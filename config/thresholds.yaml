@@ -1,0 +1,25 @@
+# Seuils du moteur de règles — JAMAIS codés en dur dans le code.
+# Modifier ici, puis relancer le pipeline de diagnostic.
+
+# R1 — Article dormant : on prévoit des ventes pour un article qui ne se vend plus.
+r1_dormant:
+  window_days: 90          # fenêtre d'inactivité (jours sans vente)
+  min_forecast_units: 1    # Σ prévision sur 28 j au-delà de laquelle on déclenche
+
+# R2 — Demande gonflée : prévision très supérieure au rythme récent.
+r2_inflated:
+  ratio: 3                 # Σ prévision 28 j > ratio × max(taux 90 j × 28 ; 1)
+  min_excess_units: 5      # excès minimal en unités pour déclencher
+  trailing_days: 90        # fenêtre du taux récent
+  horizon: 28
+
+# R3 — Pic non traité : un jour exceptionnel contamine la prévision.
+r3_spike:
+  lookback_days: 56        # fenêtre de recherche du pic
+  multiplier: 5            # vente > multiplier × P90 des ventes non nulles antérieures
+  min_units: 10            # amplitude minimale du pic
+  ref_percentile: 90
+
+# R4 — Saisonnalité manquée (optionnelle).
+r4_seasonality:
+  enabled: false

@@ -1,0 +1,30 @@
+# Données (jamais versionnées)
+data/
+*.csv
+*.parquet
+*.delta
+
+# Sorties volumineuses
+reports/*.png
+reports/*.html
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Secrets — ne jamais committer
+.env
+*.key
+secrets*
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
