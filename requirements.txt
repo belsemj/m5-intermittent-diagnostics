@@ -14,6 +14,7 @@ scikit-learn>=1.4
 # Visualisation
 matplotlib>=3.8
 plotly>=5.20
+streamlit>=1.30         # tableau de bord 5 pages (dashboard/)
 
 # Qualité
 pytest>=8.0
