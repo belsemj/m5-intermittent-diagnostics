@@ -1,0 +1,4 @@
+rule,fault,support,tp,fp,fn,precision,recall,f1
+R2,inflated,304,249,39,55,0.8646,0.8191,0.8412
+R1,dormant,304,303,39,1,0.886,0.9967,0.9381
+R3,spike,304,299,4,5,0.9868,0.9836,0.9852
