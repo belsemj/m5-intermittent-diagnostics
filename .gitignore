@@ -3,6 +3,8 @@ data/
 *.csv
 *.parquet
 *.delta
+# Exception : garder les petites tables de résultats
+!reports/*.csv
 
 # Sorties volumineuses
 reports/*.png
